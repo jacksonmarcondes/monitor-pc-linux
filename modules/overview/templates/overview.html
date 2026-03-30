@@ -1,0 +1,63 @@
+<!-- Summary Cards -->
+<div class="cards-row">
+    <div class="card">
+        <div class="card-label">CPU</div>
+        <div class="card-value card-value--cpu" id="cpu-value">--%</div>
+        <div class="card-sub" id="cpu-sub">-- cores @ -- MHz</div>
+        <div class="progress-bar" role="progressbar" aria-label="Uso de CPU" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill progress-fill--cpu" id="cpu-bar"></div></div>
+    </div>
+    <div class="card">
+        <div class="card-label">RAM</div>
+        <div class="card-value card-value--ram" id="ram-value">--%</div>
+        <div class="card-sub" id="ram-sub">-- / -- GB</div>
+        <div class="progress-bar" role="progressbar" aria-label="Uso de RAM" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill progress-fill--ram" id="ram-bar"></div></div>
+    </div>
+    <div class="card">
+        <div class="card-label">GPU</div>
+        <div class="card-value card-value--gpu" id="gpu-value">--%</div>
+        <div class="card-sub" id="gpu-sub">---</div>
+        <div class="progress-bar" role="progressbar" aria-label="Uso de GPU" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill progress-fill--gpu" id="gpu-bar"></div></div>
+    </div>
+    <div class="card">
+        <div class="card-label">Disco</div>
+        <div class="card-value card-value--disk" id="disk-value">--%</div>
+        <div class="card-sub" id="disk-sub">-- / -- GB</div>
+        <div class="progress-bar" role="progressbar" aria-label="Uso de disco" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill progress-fill--disk" id="disk-bar"></div></div>
+    </div>
+</div>
+
+<!-- Charts Row 1 -->
+<div class="charts-row">
+    <div class="chart-container" role="img" aria-label="Gráfico de uso de CPU nos últimos 60 segundos">
+        <h3>CPU % (60s)</h3>
+        <canvas id="chart-cpu" width="600" height="250"></canvas>
+    </div>
+    <div class="chart-container" role="img" aria-label="Gráfico de uso de RAM nos últimos 60 segundos">
+        <h3>RAM % (60s)</h3>
+        <canvas id="chart-ram" width="600" height="250"></canvas>
+    </div>
+</div>
+
+<!-- Charts Row 2 -->
+<div class="charts-row">
+    <div class="chart-container" role="img" aria-label="Gráfico de temperaturas nos últimos 60 segundos">
+        <h3>Temperaturas (60s)</h3>
+        <canvas id="chart-temps" width="600" height="250"></canvas>
+    </div>
+    <div class="chart-container" role="img" aria-label="Gráfico de tráfego de rede nos últimos 60 segundos">
+        <h3>Rede (60s)</h3>
+        <canvas id="chart-network" width="600" height="250"></canvas>
+    </div>
+</div>
+
+<!-- GPU Detailed -->
+<div class="gpu-card" id="gpu-detail" style="display:none">
+    <h3>GPU - <span id="gpu-name">---</span></h3>
+    <div class="gpu-stats">
+        <div><div class="gpu-stat-label">Temperatura</div><div class="gpu-stat-value" id="gpu-temp">--°C</div></div>
+        <div><div class="gpu-stat-label">Utilização</div><div class="gpu-stat-value" id="gpu-util">--%</div></div>
+        <div><div class="gpu-stat-label">Memória</div><div class="gpu-stat-value" id="gpu-mem">-- / -- MB</div></div>
+        <div><div class="gpu-stat-label">Fan</div><div class="gpu-stat-value" id="gpu-fan">--%</div></div>
+        <div><div class="gpu-stat-label">Consumo</div><div class="gpu-stat-value" id="gpu-power">-- W</div></div>
+    </div>
+</div>

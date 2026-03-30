@@ -1,0 +1,45 @@
+<div class="processes-section">
+    <div class="processes-header">
+        <h3>Processos</h3>
+        <div class="filters">
+            <div class="filter-field">
+                <label for="filter-name" class="sr-only">Filtrar por nome</label>
+                <input type="text" id="filter-name" placeholder="Filtrar por nome...">
+            </div>
+            <div class="filter-field">
+                <label for="filter-port" class="sr-only">Filtrar por porta</label>
+                <input type="number" id="filter-port" placeholder="Porta...">
+            </div>
+        </div>
+        <span class="process-count" id="process-count" aria-live="polite">0 processos</span>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th data-sort="pid" class="col-pid">PID <span class="sort-arrow"></span></th>
+                    <th data-sort="name" class="col-name">Nome <span class="sort-arrow"></span></th>
+                    <th data-sort="cpu_percent" class="sorted col-cpu">CPU% <span class="sort-arrow">&#9660;</span></th>
+                    <th data-sort="memory_percent" class="col-mem">RAM% <span class="sort-arrow"></span></th>
+                    <th data-sort="username" class="col-user">Usuário <span class="sort-arrow"></span></th>
+                    <th class="col-ports">Portas</th>
+                    <th class="col-action">Ação</th>
+                </tr>
+            </thead>
+            <tbody id="process-tbody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Kill Modal -->
+<div class="modal-overlay" id="kill-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+        <h3 id="modal-title">Encerrar Processo</h3>
+        <p>Deseja encerrar <strong id="modal-proc-name">---</strong> (PID: <span id="modal-proc-pid">---</span>)?</p>
+        <div class="modal-actions">
+            <button class="btn btn-cancel" id="modal-cancel">Cancelar</button>
+            <button class="btn btn-term" id="modal-term">SIGTERM</button>
+            <button class="btn btn-force-kill" id="modal-kill">SIGKILL</button>
+        </div>
+    </div>
+</div>
