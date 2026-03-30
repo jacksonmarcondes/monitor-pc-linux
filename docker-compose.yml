@@ -1,0 +1,18 @@
+services:
+  monitor:
+    build: .
+    network_mode: host
+    pid: host
+    privileged: true
+    volumes:
+      - /sys:/sys:ro
+      - /proc:/proc:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    # deploy:
+      # resources:
+        # reservations:
+          # devices:
+            # - driver: nvidia
+              # count: all
+              # capabilities: [gpu]
+    restart: unless-stopped
